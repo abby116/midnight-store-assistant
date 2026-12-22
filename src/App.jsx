@@ -1421,7 +1421,13 @@ export default function App() {
               <div className="empty-illustration"><div className="moon">☾</div><div className="steam steam-one" /><div className="steam steam-two" /><div className="bowl"><span>✦</span></div><div className="bowl-shadow" /></div>
               <p className="empty-title">{mode === "A" ? "好故事，正在鍋裡慢慢煮" : "每則回饋，都值得好好接住"}</p>
               <p className="empty-description">{mode === "A" ? <>選一則客人回饋或寫下今天的日常，<br />視覺建議與 5 平台內容就會在這裡出爐。</> : <>貼上顧客評論或收到的私訊，<br />三種可直接調整使用的回覆會在這裡出爐。</>}</p>
-              <div className="empty-steps"><span className="done">01 <i>貼上素材</i></span><b>→</b><span>02 <i>挑個切角</i></span><b>→</b><span>03 <i>生成分享</i></span></div>
+              <div className="empty-steps">
+                {mode === "A" ? (
+                  <><span className="done">01 <i>貼上素材</i></span><b>→</b><span>02 <i>挑個切角</i></span><b>→</b><span>03 <i>生成分享</i></span></>
+                ) : (
+                  <><span className="done">01 <i>貼上評論／私訊</i></span><b>→</b><span>02 <i>生成回覆</i></span></>
+                )}
+              </div>
             </div>
           )}
         </section>
